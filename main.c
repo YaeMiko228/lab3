@@ -23,7 +23,7 @@ int main(int argc, char *argv[]) {
         printf("Введите числа через пробел: ");
         int c;
         while ((c = getchar()) != '\n' && c != EOF) {
-            if (c == ' ' || c == '\t' || c == '\r') {
+            if (c == ' ') {
                 continue;
             }
             ungetc(c, stdin);
@@ -32,7 +32,7 @@ int main(int argc, char *argv[]) {
             if (scanf("%d", &num) == 1) {
                 push(&q, num);
             } else {
-                while ((c = getchar()) != ' ' && c != '\t' && c != '\n' && c != EOF);
+                while ((c = getchar()) != ' ' && c != '\n' && c != EOF);
                 if (c == '\n' || c == EOF) {
                     break;
                 }
