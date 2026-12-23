@@ -9,13 +9,9 @@ int main() {
     SetConsoleOutputCP(65001);
     srand((unsigned int)time(NULL));
 
-    int sizes[] = {100, 500, 1000, 2000, 5000, 10000, 15000, 20000};
-    int count = sizeof(sizes) / sizeof(sizes[0]);
-
     printf("%-8s | %-18s | %-15s\n", "N", "сортировка прямого выбора", "быстрая сортировка(хоара)");
 
-    for (int i = 0; i < count; i++) {
-        int n = sizes[i];
+    for (int n = 10000; n <= 200000; n += 10000) {
         Queue q1, q2;
         init_queue(&q1);
         init_queue(&q2);

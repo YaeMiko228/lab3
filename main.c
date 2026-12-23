@@ -45,7 +45,7 @@ int main(int argc, char *argv[]) {
         }
 
         if (q.size == 0) {
-            printf("Числа не введены.\n");
+            printf("Числа не введены\n");
         } else {
             save_original("result.txt", &q);
             selection_sort(&q);
