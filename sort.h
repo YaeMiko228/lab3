@@ -1,7 +1,7 @@
-#ifndef S_H
-#define S_H
+#ifndef SORT_H
+#define SORT_H
 
-#include "q.h"
+#include "queue.h"
 
 void selection_sort(Queue *q);
 void quick_sort(Queue *q);

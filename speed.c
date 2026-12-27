@@ -1,39 +1,45 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <windows.h>
-#include "q.h"
-#include "s.h"
+#include "queue.h"
+#include "sort.h"
 
-int main() {
-    SetConsoleOutputCP(65001);
+#define START_N 20
+#define MAX_N 1000
+#define STEP 20
+
+int main(void) {
     srand((unsigned int)time(NULL));
 
-    printf("%-8s | %-18s | %-15s\n", "N", "сортировка прямого выбора", "быстрая сортировка(хоара)");
+    printf("N\tSelection\tQuick\n");
 
-    for (int n = 10000; n <= 200000; n += 10000) {
-        Queue q1, q2;
-        init_queue(&q1);
-        init_queue(&q2);
+    for (int n = START_N; n <= MAX_N; n += STEP) {
+        Queue *q1 = create_queue();
+        Queue *q2 = create_queue();
+        if (q1 == NULL || q2 == NULL) {
+            free_queue(q1);
+            free_queue(q2);
+            return 1;
+        }
 
-        for (int j = 0; j < n; j++) {
-            int val = rand() % 100000;
-            push(&q1, val);
-            push(&q2, val);
+        for (int i = 0; i < n; i++) {
+            int val = rand() % 10000;
+            push(q1, val);
+            push(q2, val);
         }
 
         clock_t start = clock();
-        selection_sort(&q1);
+        selection_sort(q1);
         double t_sel = (double)(clock() - start) / CLOCKS_PER_SEC;
 
         start = clock();
-        quick_sort(&q2);
+        quick_sort(q2);
         double t_quick = (double)(clock() - start) / CLOCKS_PER_SEC;
 
-        printf("%-10d | %-27f | %-25f\n", n, t_sel, t_quick);
+        printf("%d\t%.6f\t%.6f\n", n, t_sel, t_quick);
 
-        free_queue(&q1);
-        free_queue(&q2);
+        free_queue(q1);
+        free_queue(q2);
     }
 
     return 0;

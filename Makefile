@@ -1,8 +1,13 @@
-all: lab3 speed
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c11
 
-lab3: main.c q.c s.c f.c
-	gcc main.c q.c s.c f.c -o lab3
+all: lab3.exe speed.exe
 
-speed: speed.c q.c s.c
-	gcc speed.c q.c s.c -o speed
+lab3.exe: main.c queue.c sort.c file.c queue.h sort.h file.h
+	$(CC) $(CFLAGS) main.c queue.c sort.c file.c -o lab3.exe
 
+speed.exe: speed.c queue.c sort.c queue.h sort.h
+	$(CC) $(CFLAGS) speed.c queue.c sort.c -o speed.exe
+
+clean:
+	del /Q lab3.exe speed.exe 2>nul

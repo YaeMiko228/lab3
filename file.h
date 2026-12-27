@@ -1,7 +1,7 @@
-#ifndef F_H
-#define F_H
+#ifndef FILE_H
+#define FILE_H
 
-#include "q.h"
+#include "queue.h"
 
 void save_original(const char *filename, Queue *q);
 void save_sorted(const char *filename, Queue *q);
