@@ -4,9 +4,9 @@
 #include "queue.h"
 #include "sort.h"
 
-#define START_N 20
-#define MAX_N 1000
-#define STEP 20
+#define START_N 100
+#define MAX_N 10000
+#define STEP 100
 
 int main(void) {
     srand((unsigned int)time(NULL));

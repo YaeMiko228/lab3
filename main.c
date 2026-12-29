@@ -24,7 +24,7 @@ int main(int argc, char *argv[]) {
 
     Queue *q = create_queue();
     if (q == NULL) {
-        printf("Ошибка выделения памяти.\n");
+        printf("Ошибка выделения памяти\n");
         return 1;
     }
 
